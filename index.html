@@ -281,11 +281,11 @@
      bio:  description
      photo: optional, hal. "images/juan.jpg"   */
   const MEMBERS = [
-    { name: "Danriel Orogo", bio: "Ilagay dito ang description ni Danriel.", photo: "images/team/member2.jpg" },
-    { name: "Troy Catudio", bio: "Ilagay dito ang description ni Troy.", photo: "images/team/member1.jpg" },
-    { name: "Raymond Enriquez", bio: "Ilagay dito ang description ni Raymond.", photo: "images/team/member3.jpg" },
-    { name: "Niel Magdangan", bio: "Ilagay dito ang description ni Niel.", photo: "images/team/member4.jpg" },
-    { name: "Beverly Barquilla", bio: "Ilagay dito ang description ni Beverly.", photo: "images/team/member5-crop.jpg" }
+    { name: "Danriel", bio: "", photo: "images/team/member2.jpg" },
+    { name: "Troy", bio: "", photo: "images/team/member1.jpg" },
+    { name: "Raymond", bio: "", photo: "images/team/member3.jpg" },
+    { name: "Niel", bio: "", photo: "images/team/member4.jpg" },
+    { name: "Beverly", bio: "", photo: "images/team/member5-crop.jpg" }
   ];
 
   /* ====== PALITAN DITO ANG MGA PICTURE NG GALLERY ======
@@ -539,7 +539,8 @@
     bio.className = "bio";
     bio.textContent = member.bio;
 
-    li.append(face, name, bio);
+    li.append(face, name);
+    if (member.bio) li.append(bio);
     team.append(li);
   });
 </script>
