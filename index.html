@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team Likod</title>
-<meta name="description" content="Team Likod. December 7, 2026.">
+<meta name="description" content="Team Likod. December 7–8, 2026.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,6 +109,7 @@
   @keyframes roll { from { transform: translateY(100%); } to { transform: none; } }
   .unit { display: block; margin-top: .35rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
   .readout { min-height: 1.5em; margin-top: -.75rem; color: var(--dim); font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .today { margin-top: -.5rem; color: var(--dim); font-size: 1rem; font-variant-numeric: tabular-nums; text-align: center; }
   .party-now {
     grid-column: 1 / -1;
     padding: .6em;
@@ -251,7 +252,8 @@
       </defs>
     </svg>
   </h1>
-  <p class="when">Year End Party, December 7, 2026, Huwag kang makakalimot!</p>
+  <p class="when">Year End Party, December 7–8, 2026, Huwag kang makakalimot!</p>
+  <p class="today" id="today" aria-live="off"></p>
 
   <div class="clock" id="clock" role="timer" aria-label="Countdown hanggang December 7, 2026">
     <button class="seg" type="button" data-unit="days"><span class="num" id="days"></span><span class="unit">Araw</span></button>
@@ -261,7 +263,7 @@
   </div>
   <p class="readout" id="readout"></p>
 
-  <a class="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Team%20Likod%20Year%20End%20Party&amp;dates=20261207/20261208&amp;ctz=Asia/Manila">Idagdag sa Google Calendar</a>
+  <a class="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Team%20Likod%20Year%20End%20Party&amp;dates=20261207/20261209&amp;ctz=Asia/Manila">Idagdag sa Google Calendar</a>
 </header>
 
 <main>
@@ -458,6 +460,19 @@
     const [size, label] = UNITS[pinned];
     readout.textContent = Math.floor(total / size).toLocaleString("en-US") + " " + label + " na lang.";
   }
+
+  /* Petsa at oras ngayon (Philippine time) */
+  const todayEl = $("today");
+  const todayFmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Manila", weekday: "long", month: "long", day: "numeric", year: "numeric",
+    hour: "numeric", minute: "2-digit", second: "2-digit"
+  });
+  function showToday() {
+    const p = Object.fromEntries(todayFmt.formatToParts(new Date()).map((x) => [x.type, x.value]));
+    todayEl.textContent = `Ngayon: ${p.weekday}, ${p.month} ${p.day}, ${p.year} · ${p.hour}:${p.minute}:${p.second} ${p.dayPeriod}`;
+  }
+  showToday();
+  setInterval(showToday, 1000);
 
   /* Pumili ng unit sa countdown */
   const segs = [...document.querySelectorAll(".seg")];
